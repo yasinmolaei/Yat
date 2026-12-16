@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="YaToman — Live prices of gold, Emami & Azadi coins, silver and crypto (Bitcoin, Ethereum, Tether) in Toman, auto-updating. | قیمت لحظه‌ای طلا، سکه، نقره و رمزارز به تومان">
+<title>YaToman — Live Gold, Coins &amp; Crypto in Toman</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e8b923'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23a07a08' stroke-width='3'/%3E%3Ctext x='32' y='41' font-size='26' text-anchor='middle' fill='%237a5c00' font-family='serif' font-weight='bold'%3E₮%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e14; --bg2:#0d1219; --card:#121926; --card2:#0f1520;
+  --line:#1e2a3d; --line2:#2a3a52;
+  --gold:#e8b923; --gold2:#f5d35c; --gold-dim:#a07a08;
+  --text:#e9eef6; --muted:#8b96a8; --muted2:#5d6a7d;
+  --up:#22c55e; --upbg:rgba(34,197,94,.12);
+  --down:#ef4444; --downbg:rgba(239,68,68,.12);
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(232,185,35,.07), transparent 60%),
+    radial-gradient(900px 420px at 0% 0%, rgba(41,98,255,.06), transparent 55%),
+    var(--bg);
+  color:var(--text); min-height:100vh; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,14,20,.82); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.hdr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem}
+.brand .wordmark{letter-spacing:.5px;background:linear-gradient(135deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand .logo{width:38px;height:38px;flex:0 0 auto;filter:drop-shadow(0 3px 8px rgba(232,185,35,.35))}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;margin-top:-4px}
+.hdr .spacer{flex:1}
+.hdr-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--card2);border:1px solid var(--line);border-radius:99px;
+  padding:5px 12px;font-size:.78rem;color:var(--muted);cursor:default;
+}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--muted2);flex:0 0 auto}
+.pill .dot.on{background:var(--up);box-shadow:0 0 8px var(--up);animation:pulse 2s infinite}
+.pill .dot.warn{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+@keyframes pulse{50%{opacity:.45}}
+.seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.seg button{
+  background:none;border:0;color:var(--muted);font:inherit;font-size:.78rem;
+  padding:6px 14px;cursor:pointer;transition:.2s;
+}
+.seg button.on{background:var(--gold);color:#151005;font-weight:800}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--gold),#c99a10);color:#151005;
+  border:0;border-radius:12px;padding:7px 16px;font:inherit;font-weight:800;font-size:.82rem;
+  cursor:pointer;transition:.2s;box-shadow:0 4px 14px rgba(232,185,35,.25);
+}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.5;cursor:wait}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0 6px}
+.hero-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px 14px;box-shadow:var(--shadow);
+}
+.hero-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(300px 120px at 90% 0%,rgba(232,185,35,.10),transparent 70%);
+}
+.hero-card .lbl{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem;font-weight:600}
+.hero-card .ic{font-size:1.2rem}
+.hero-card .big{
+  font-size:clamp(1.5rem,5.5vw,2.3rem);font-weight:900;letter-spacing:.5px;
+  color:var(--gold2);margin-top:6px;text-shadow:0 2px 18px rgba(232,185,35,.25);
+}
+.hero-card .unit{font-size:.72em;color:var(--muted);font-weight:600}
+.hero-card .sub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.hero-card .alt{color:var(--muted);font-size:.78rem}
+.chg{
+  display:inline-flex;align-items:center;gap:5px;border-radius:99px;
+  padding:3px 10px;font-size:.76rem;font-weight:800;
+}
+.chg.up{background:var(--upbg);color:var(--up)}
+.chg.down{background:var(--downbg);color:var(--down)}
+.chg.flat{background:rgba(139,150,168,.12);color:var(--muted)}
+
+/* ---------- sections ---------- */
+section{margin:26px 0}
+.sec-title{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-title .bar{width:5px;height:26px;border-radius:4px;background:linear-gradient(180deg,var(--gold),#8a6a06);flex:0 0 auto}
+.sec-title h2{font-size:1.15rem;font-weight:800}
+.sec-title .note{color:var(--muted2);font-size:.74rem;margin-right:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.card{
+  background:linear-gradient(165deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:14px;padding:14px;
+  transition:border-color .25s, transform .25s;position:relative;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card .name{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.82rem;font-weight:600}
+.card .name .ic{font-size:1.05rem}
+.card .price{
+  font-size:clamp(1.15rem,4vw,1.5rem);font-weight:900;color:var(--text);
+  margin:8px 0 2px;white-space:nowrap;
+}
+.card .price.gold{color:var(--gold2)}
+.card .price .unit{font-size:.7em;color:var(--muted);font-weight:600}
+.card .meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;flex-wrap:wrap}
+.card .sub{color:var(--muted2);font-size:.7rem}
+.card .usd{color:var(--muted);font-size:.78rem;direction:ltr;text-align:right}
+.card .stamp{color:var(--muted2);font-size:.68rem}
+
+/* flash on update */
+@keyframes flashUp{0%{box-shadow:0 0 0 0 rgba(34,197,94,0)}30%{box-shadow:0 0 0 4px rgba(34,197,94,.5);border-color:var(--up)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@keyframes flashDn{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}30%{box-shadow:0 0 0 4px rgba(239,68,68,.5);border-color:var(--down)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.card.f-up{animation:flashUp 1.4s ease}
+.card.f-dn{animation:flashDn 1.4s ease}
+
+/* ---------- converter ---------- */
+.conv{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.conv::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(500px 200px at 50% -60px,rgba(232,185,35,.08),transparent 70%)}
+.conv-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.conv-head h3{font-size:1rem;font-weight:800}
+.conv-head .tag{margin-right:auto}
+.tag{font-size:.68rem;color:var(--gold);background:rgba(232,185,35,.1);
+  border:1px solid rgba(232,185,35,.3);border-radius:99px;padding:2px 10px}
+.conv-row{display:grid;grid-template-columns:1.1fr .9fr auto;gap:10px;margin-bottom:14px}
+input[type=number],select{
+  width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;
+  color:var(--text);font:inherit;font-weight:700;padding:10px 14px;outline:none;transition:.2s;
+}
+input[type=number]:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,185,35,.15)}
+input[type=number]{direction:ltr;text-align:right;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+select option{background:var(--bg2)}
+.conv-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cov{background:var(--bg2);border:1px dashed var(--line2);border-radius:12px;padding:10px 12px;min-width:0;overflow:hidden}
+.cov .l{color:var(--muted);font-size:.74rem}
+.cov .v{font-weight:900;font-size:1.02rem;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
+.cov .v .u{font-size:.7em;color:var(--muted);font-weight:600}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.quick button{
+  background:var(--bg2);border:1px solid var(--line);color:var(--muted);
+  border-radius:99px;font:inherit;font-size:.72rem;padding:4px 12px;cursor:pointer;transition:.2s;
+}
+.quick button:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- table ---------- */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card2)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:.82rem}
+thead th{
+  background:var(--card);color:var(--muted);font-weight:700;font-size:.74rem;
+  padding:10px 12px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap;
+}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:rgba(232,185,35,.04)}
+td.num{font-weight:800;direction:ltr;text-align:right}
+td .u{color:var(--muted2);font-size:.72em}
+
+/* ---------- status / footer ---------- */
+.statusline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0;color:var(--muted);font-size:.75rem}
+.banner{
+  display:none;gap:10px;align-items:center;flex-wrap:wrap;
+  background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:12px;
+  padding:10px 14px;margin:14px 0;font-size:.8rem;color:#fca5a5;
+}
+.banner.show{display:flex}
+footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 30px;color:var(--muted2);font-size:.72rem}
+footer .srcs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+footer .srcs span{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--muted)}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* skeletons while first load */
+.sk .price,.sk .name{color:transparent;border-radius:8px;background:linear-gradient(90deg,var(--line) 25%,var(--line2) 50%,var(--line) 75%);background-size:200% 100%;animation:sh 1.2s infinite;min-width:90px;display:inline-block}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* responsive */
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  .conv-row{grid-template-columns:1fr}
+  .hdr-controls{width:100%;justify-content:space-between}
+  .hero{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+}
+
+/* ---------- English (LTR) mode ---------- */
+html[dir="ltr"] body{font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+html[dir="ltr"] .card .usd{direction:ltr;text-align:right}          /* keep USD eq LTR */
+html[dir="ltr"] td.num{direction:ltr;text-align:right}              /* numbers stay LTR */
+html[dir="ltr"] .cov .v{direction:ltr;text-align:right}
+html[dir="ltr"] .sec-title .note{margin-right:0;margin-left:auto}
+html[dir="ltr"] .conv-head .tag{margin-right:0;margin-left:auto}
+html[dir="ltr"] input[type=number]{direction:ltr;text-align:right}
+/* lang toggle button shares .pill look but clickable */
+.langbtn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--card2);border:1px solid var(--line);border-radius:99px;
+  padding:5px 14px;font-size:.78rem;font-weight:800;color:var(--gold);
+  cursor:pointer;transition:.2s;font-family:inherit;
+}
+.langbtn:hover{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,185,35,.15)}
+html[dir="ltr"] .langbtn{font-family:'Segoe UI',Roboto,Arial,sans-serif}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hdr">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8b923"/><circle cx="32" cy="32" r="22" fill="none" stroke="#a07a08" stroke-width="3"/><text x="32" y="41" font-size="26" text-anchor="middle" fill="#7a5c00" font-family="serif" font-weight="bold">₮</text></svg>
+      <div><span class="wordmark">YaToman</span><small data-i18n="tagline">قیمت لحظه‌ای طلا، سکه، نقره و رمزارز به تومان</small></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="hdr-controls">
+      <span class="pill" id="netpill"><span class="dot on" id="netdot"></span><span id="nettxt" data-i18n="net_ok">متصل</span></span>
+      <button class="langbtn" id="langBtn" aria-label="Switch language">EN</button>
+      <div class="seg" role="group" aria-label="نمایش مبالغ">
+        <button id="uT" class="on" data-i18n="unit_toman">تومان</button>
+        <button id="uR" data-i18n="unit_rial">ریال</button>
+      </div>
+      <button class="btn" id="refreshBtn" data-i18n="refresh">⟳ تازه‌سازی</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="banner" id="banner"></div>
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="hero-card">
+      <div class="lbl"><span class="ic">🪙</span> <span data-i18n="h_gold_lbl">گرم ۱۸ عیار</span></div>
+      <div class="big" id="hGold">—<span class="unit" data-i18n-unit="toman"> تومان</span></div>
+      <div class="sub">
+        <span class="alt" id="hGoldUsd">—</span>
+        <span class="chg flat" id="hGoldChg">—</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="lbl"><span class="ic">🥇</span> <span data-i18n="h_coin_lbl">سکه امامی</span></div>
+      <div class="big" id="hCoin">—<span class="unit" data-i18n-unit="toman"> تومان</span></div>
+      <div class="sub">
+        <span class="alt" id="hCoinUsd">—</span>
+        <span class="chg flat" id="hCoinChg">—</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="lbl"><span class="ic">🥈</span> <span data-i18n="h_silver_lbl">گرم نقره ۹۲۵</span></div>
+      <div class="big" id="hSilver">—<span class="unit" data-i18n-unit="toman"> تومان</span></div>
+      <div class="sub">
+        <span class="alt" id="hSilverUsd">—</span>
+        <span class="chg flat" id="hSilverChg">—</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="lbl"><span class="ic">💵</span> <span data-i18n="h_tether_lbl">تتر (USDT)</span></div>
+      <div class="big" id="hUsd">—<span class="unit" data-i18n-unit="toman"> تومان</span></div>
+      <div class="sub">
+        <span class="alt" id="hUsdIr">—</span>
+        <span class="chg flat" id="hUsdChg">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= COINS ================= -->
+  <section id="coins">
+    <div class="sec-title">
+      <span class="bar"></span>
+      <h2><span data-i18n="sec_coins">سکه‌های طلا</span> <small data-i18n="sec_coins_sub">(طلای ضرب‌شده — قیمت به تومان)</small></h2>
+      <span class="note" id="coinsNote"></span>
+    </div>
+    <div class="cards" id="coinCards"><!-- filled by JS --></div>
+  </section>
+
+  <!-- ================= GOLD ================= -->
+  <section id="gold">
+    <div class="sec-title">
+      <span class="bar"></span>
+      <h2><span data-i18n="sec_gold">قیمت طلا</span> <small data-i18n="sec_gold_sub">(مظنه و آب‌شده به تومان)</small></h2>
+    </div>
+    <div class="cards" id="goldCards"><!-- filled by JS --></div>
+  </section>
+
+  <!-- ================= SILVER ================= -->
+  <section id="silver">
+    <div class="sec-title">
+      <span class="bar"></span>
+      <h2 data-i18n="sec_silver">نقره</h2>
+    </div>
+    <div class="cards" id="silverCards"><!-- filled by JS --></div>
+  </section>
+
+  <!-- ================= CRYPTO ================= -->
+  <section id="crypto">
+    <div class="sec-title">
+      <span class="bar"></span>
+      <h2><span data-i18n="sec_crypto">رمزارزها</span> <small data-i18n="sec_crypto_sub">(قیمت هر واحد به تومان)</small></h2>
+      <span class="note" id="cryptoNote"></span>
+    </div>
+    <div class="cards" id="cryptoCards"><!-- filled by JS --></div>
+  </section>
+
+  <!-- ================= CONVERTER ================= -->
+  <section id="converter">
+    <div class="sec-title"><span class="bar"></span><h2 data-i18n="sec_conv">ماشین‌حساب تبدیل</h2></div>
+    <div class="conv">
+      <div class="conv-head">
+        <h3 data-i18n="conv_title">🔁 تبدیل مقدار به تومان</h3>
+        <span class="tag" data-i18n="conv_tag">لحظه‌ای</span>
+      </div>
+      <div class="conv-row">
+        <input type="number" id="cvAmount" min="0" step="any" inputmode="decimal" data-i18n-ph="conv_placeholder" placeholder="مقدار را وارد کنید…" aria-label="Amount">
+        <select id="cvUnit" aria-label="Unit">
+          <option value="g18" data-i18n-opt="g18">گرم طلای ۱۸ عیار</option>
+          <option value="g24" data-i18n-opt="g24">گرم طلای ۲۴ عیار</option>
+          <option value="mesghal" data-i18n-opt="mesghal">مثقال طلا</option>
+          <option value="ounce" data-i18n-opt="ounce">اونس جهانی (دلار → تومان)</option>
+          <option value="emami" data-i18n-opt="emami">سکه امامی</option>
+          <option value="azadi" data-i18n-opt="azadi">سکه تمام بهار آزادی</option>
+          <option value="nim" data-i18n-opt="nim">نیم‌سکه</option>
+          <option value="rob" data-i18n-opt="rob">ربع‌سکه</option>
+          <option value="sg925" data-i18n-opt="sg925">گرم نقره ۹۲۵</option>
+          <option value="sg999" data-i18n-opt="sg999">گرم نقره ۹۹۹</option>
+          <option value="gramsilver" data-i18n-opt="gramsilver">گرم نقره جهانی (دلار → تومان)</option>
+          <option value="btc" data-i18n-opt="btc">بیت‌کوین (BTC)</option>
+          <option value="eth" data-i18n-opt="eth">اتریوم (ETH)</option>
+          <option value="usdt" data-i18n-opt="usdt">تتر (USDT)</option>
+          <option value="sol" data-i18n-opt="sol">سولانا (SOL)</option>
+          <option value="xrp" data-i18n-opt="xrp">ریپل (XRP)</option>
+          <option value="doge" data-i18n-opt="doge">دوج‌کوین (DOGE)</option>
+          <option value="ton" data-i18n-opt="ton">تون‌کوین (TON)</option>
+        </select>
+        <button class="btn" id="cvBtn" data-i18n="conv_calc">محاسبه</button>
+      </div>
+      <div class="conv-out">
+        <div class="cov"><div class="l" data-i18n="out_toman">به تومان</div><div class="v" id="cvT">—</div></div>
+        <div class="cov"><div class="l" data-i18n="out_rial">به ریال</div><div class="v" id="cvR">—</div></div>
+        <div class="cov"><div class="l" data-i18n="out_usd">معادل دلاری</div><div class="v" id="cvD">—</div></div>
+      </div>
+      <div class="quick" id="cvQuick">
+        <button data-v="1">۱</button><button data-v="5">۵</button><button data-v="10">۱۰</button>
+        <button data-v="50">۵۰</button><button data-v="100">۱۰۰</button><button data-v="1000">۱۰۰۰</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FULL TABLE ================= -->
+  <section id="all">
+    <div class="sec-title"><span class="bar"></span><h2 data-i18n="sec_table">جدول کامل</h2></div>
+    <div class="tblwrap">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th data-i18n="th_name">نام</th><th data-i18n="th_price">قیمت</th><th data-i18n="th_chg">تغییر</th><th data-i18n="th_low">کمینه روز</th><th data-i18n="th_high">بیشینه روز</th><th data-i18n="th_upd">به‌روزرسانی</th>
+          </tr>
+        </thead>
+        <tbody id="tblBody"><!-- filled by JS --></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="statusline">
+    <span class="pill"><span class="dot on"></span> <span data-i18n="st_last">آخرین به‌روزرسانی:</span> <b id="lastUp">—</b></span>
+    <span class="pill"><span class="dot warn"></span> <span data-i18n="st_auto">به‌روزرسانی خودکار هر ۳۰ ثانیه</span></span>
+    <span class="pill"><span class="dot on"></span> <span data-i18n="st_src">منبع داده:</span> TGJU</span>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div data-i18n="foot_1">قیمت‌ها به‌صورت زنده از شبکه اطلاع‌رسانی طلا و ارز (TGJU) دریافت و از ریال به تومان تبدیل می‌شود. مبنا نرخ لحظه‌ای بازار آزاد است و ممکن است با نرخ هر صرافی اندکی تفاوت داشته باشد.</div>
+    <div class="srcs"><span>TGJU (call2/3/4)</span><span>CORS-native</span><span>direct fetch</span></div>
+    <div data-i18n="foot_2">⚠️ این ابزار صرفاً اطلاع‌رسانی است؛ برای معامله به نرخ رسمی بازار مراجعه کنید.</div>
+  </div>
+</footer>
+<script>
+"use strict";
+/* ================= CONFIG ================= */
+/* TGJu has CORS-enabled mirrors: call2/call3/call4 all send Access-Control-Allow-Origin: *.
+   call.tgju.org does NOT, so it is only reached via relay as a last resort. */
+const TGJU_MIRRORS = [
+  "https://call2.tgju.org/ajax.json",
+  "https://call3.tgju.org/ajax.json",
+  "https://call4.tgju.org/ajax.json",
+  "https://call.tgju.org/ajax.json",          // no CORS; will fail from browser but harmless
+];
+const RELAYS = [
+  u => "https://proxy.corsfix.com/?" + u,
+  u => "https://cors-anywhere.herokuapp.com/" + u,
+];
+const REFRESH_MS = 30000;
+
+/* TGJu keys we use; prices are in RIAL (divide by 10 → Toman)
+   type: coin | gold | silver | ref | world(USD) | crypto
+   en: English display name */
+const ITEMS = [
+  // — coins —
+  { key:"sekee",   fa:"سکه امامی",             en:"Emami Coin",          sub:"ضرب قدیم", subEn:"old mintage", ic:"🥇", type:"coin" },
+  { key:"sekeb",   fa:"سکه تمام بهار آزادی",   en:"Full Azadi Coin",     sub:"ضرب جدید", subEn:"new mintage", ic:"🥇", type:"coin" },
+  { key:"nim",     fa:"نیم‌سکه",              en:"Half Azadi Coin",     sub:"بهار آزادی", subEn:"Azadi", ic:"🪙", type:"coin" },
+  { key:"rob",     fa:"ربع‌سکه",              sub:"بهار آزادی", subEn:"Azadi", en:"Quarter Azadi Coin", ic:"🪙", type:"coin" },
+  // — gold —
+  { key:"geram18", fa:"گرم طلای ۱۸ عیار",    en:"Gold 18k / gram",    sub:"مظنه",      subEn:"bazaar ref.", ic:"✨", type:"gold" },
+  { key:"geram24", fa:"گرم طلای ۲۴ عیار",    en:"Gold 24k / gram",    sub:"آب‌شده",    subEn:"pure",        ic:"✨", type:"gold" },
+  { key:"mesghal", fa:"مثقال طلا",           en:"Gold Mesghal",       sub:"آب‌شده",    subEn:"pure",        ic:"✨", type:"gold" },
+  // — silver (Rial per gram) —
+  { key:"silver_925", fa:"گرم نقره ۹۲۵",     en:"Silver 925 / gram",  sub:"استاندارد", subEn:"standard", ic:"🥈", type:"silver" },
+  { key:"silver_999", fa:"گرم نقره ۹۹۹",     en:"Silver 999 / gram",  sub:"خالص",      subEn:"fine",        ic:"🥈", type:"silver" },
+  // — crypto (Rial per coin) —
+  { key:"crypto-bitcoin-irr",  fa:"بیت‌کوین",   en:"Bitcoin",  sub:"BTC",  ic:"₿", type:"crypto" },
+  { key:"crypto-ethereum-irr", fa:"اتریوم",     sub:"ETH",      ic:"◆", type:"crypto", en:"Ethereum" },
+  { key:"crypto-tether-irr",    fa:"تتر",        sub:"USDT",     ic:"💵", type:"crypto", en:"Tether" },
+  { key:"crypto-solana-irr",    fa:"سولانا",     sub:"SOL",      ic:"◎", type:"crypto", en:"Solana" },
+  { key:"crypto-ripple-irr",    fa:"ریپل",       sub:"XRP",      ic:"✕", type:"crypto", en:"XRP" },
+  { key:"crypto-dogecoin-irr",  fa:"دوج‌کوین",   sub:"DOGE",     ic:"🐕", type:"crypto", en:"Dogecoin" },
+  { key:"crypto-toncoin-irr",   fa:"تون‌کوین",   sub:"TON",      ic:"💠", type:"crypto", en:"Toncoin" },
+  { key:"crypto-binance-coin-irr", fa:"بایننس کوین", sub:"BNB",  ic:"⬡", type:"crypto", en:"BNB" },
+  { key:"crypto-litecoin-irr",  fa:"لایت‌کوین",  sub:"LTC",      ic:"Ł", type:"crypto", en:"Litecoin" },
+  { key:"crypto-cardano-irr",   fa:"کاردانو",    sub:"ADA",      ic:"₳", type:"crypto", en:"Cardano" },
+  { key:"crypto-tron-irr",      fa:"ترون",      sub:"TRX",      ic:"⚙", type:"crypto", en:"TRON" },
+  // — reference —
+  { key:"price_dollar_rl", fa:"دلار بازار آزاد", en:"USD (free market)", sub:"نیویورک", subEn:"New York", ic:"💵", type:"ref" },
+  { key:"silver",   fa:"اونس نقره جهانی",    en:"Silver / oz global",  sub:"دلاری", subEn:"USD", ic:"🌍", type:"world" },
+  { key:"tether_gold_xaut", fa:"اونس طلا (XAUT)", en:"Gold / oz (XAUT)", sub:"دلاری", subEn:"USD", ic:"🌍", type:"world" },
+];
+const ITEMS_BY_KEY = Object.fromEntries(ITEMS.map(i => [i.key, i]));
+
+/* TGJu USD-quoted crypto keys for the USD column (same feed) */
+const USD_KEYS = {
+  "crypto-bitcoin-irr":  "crypto-bitcoin",
+  "crypto-ethereum-irr": "crypto-ethereum",
+  "crypto-tether-irr":   "crypto-tether",
+  "crypto-solana-irr":   "crypto-solana",
+  "crypto-ripple-irr":   "crypto-ripple",
+  "crypto-dogecoin-irr": "crypto-dogecoin",
+  "crypto-toncoin-irr":  "crypto-toncoin",
+  "crypto-binance-coin-irr": "crypto-binance-coin",
+  "crypto-litecoin-irr": "crypto-litecoin",
+  "crypto-cardano-irr":  "crypto-cardano",
+  "crypto-tron-irr":     "crypto-tron",
+};
+
+/* ================= I18N ================= */
+const I18N = {
+  /* header / status */
+  tagline:            "Live gold, coins, silver & crypto in Toman",
+  net_ok:             "Connected",
+  net_off:            "Offline",
+  net_partial:        "Partial data — showing last good values",
+  refresh:            "⟳ Refresh",
+  unit_toman:         "Toman",
+  unit_rial:          "Rial",
+  /* hero */
+  h_gold_lbl:         "Gold 18k / gram",
+  h_coin_lbl:         "Emami Coin",
+  h_silver_lbl:       "Silver 925 / gram",
+  h_tether_lbl:       "Tether (USDT)",
+  hero_usd_eq:        "USD value: ",
+  hero_usd_eq_coin:   "≈ ",
+  hero_silver_oz:     "Global oz: ",
+  hero_usd_market:    "USD market: ",
+  /* sections */
+  sec_coins:          "Gold Coins",
+  sec_coins_sub:      "(minted gold — prices in Toman)",
+  sec_gold:           "Gold Prices",
+  sec_gold_sub:       "(bazaar ref. & pure, in Toman)",
+  sec_silver:         "Silver",
+  sec_crypto:         "Crypto",
+  sec_crypto_sub:     "(price per unit in Toman)",
+  /* converter */
+  sec_conv:           "Converter",
+  conv_title:         "🔁 Convert amount to Toman",
+  conv_tag:           "live",
+  conv_placeholder:   "Enter amount…",
+  conv_calc:          "Calculate",
+  out_toman:          "In Toman",
+  out_rial:           "In Rial",
+  out_usd:            "USD value",
+  g18:  "Gold 18k gram",      g24:  "Gold 24k gram",
+  mesghal: "Gold mesghal",     ounce: "Global ounce (USD → Toman)",
+  emami: "Emami coin",         azadi: "Full Azadi coin",
+  nim:   "Half coin",          rob:  "Quarter coin",
+  sg925: "Silver 925 gram",    sg999: "Silver 999 gram",
+  gramsilver: "Global silver gram (USD → Toman)",
+  btc:  "Bitcoin (BTC)",       eth:  "Ethereum (ETH)",
+  usdt: "Tether (USDT)",       sol:  "Solana (SOL)",
+  xrp:  "XRP",                 doge: "Dogecoin (DOGE)",
+  ton:  "Toncoin (TON)",
+  /* table */
+  sec_table:          "Full Table",
+  th_name:            "Name",       th_price: "Price",
+  th_chg:             "Change",     th_low:   "Day low",
+  th_high:            "Day high",   th_upd:   "Updated",
+  /* status line */
+  st_last:            "Last update:",
+  st_auto:            "Auto-refresh every 30s",
+  st_src:             "Data source:",
+  /* footer */
+  foot_1:             "Prices stream live from TGJU (Iran's gold & currency network) and are converted from Rial to Toman. The base is the free-market spot rate and may differ slightly from any given exchange.",
+  foot_2:             "⚠️ Informational tool only — check official market rates before trading.",
+  /* misc dynamic */
+  flat:               "flat",
+  ago_s:              "s ago",   ago_m:            "m ago",
+  ago_h:              "h ago",   ago_d:            "d ago",
+  ago_s_fa:           " ثانیه پیش", ago_m_fa:       " دقیقه پیش",
+  ago_h_fa:           " ساعت پیش", ago_d_fa:       " روز پیش",
+  lang_btn:           "EN",
+  lang_btn_fa:        "فا",
+};
+
+const FA = { _isFa: true };   // marker: default strings live in markup
+
+/* ================= STATE ================= */
+const S = {
+  unit: "toman",          // 'toman' | 'rial'
+  lang: "fa",             // 'fa' | 'en'
+  raw: {},                // raw tgju entries {key: {p,h,l,d,dp,ts}}
+  prev: {},               // previous p for flash
+  proxyName: "",
+  lastOk: 0,
+};
+
+/* ================= HELPERS ================= */
+const $  = id => document.getElementById(id);
+const toNum = s => typeof s === "number" ? s : parseFloat(String(s ?? "").replace(/,/g, ""));
+const isEN = () => S.lang === "en";
+const fmt  = n => n == null || !isFinite(n) ? "—" :
+  new Intl.NumberFormat(isEN() ? "en-US" : "fa-IR", { maximumFractionDigits: 2 }).format(n);
+const L = k => (isEN() && I18N[k] != null) ? I18N[k] : null;
+
+/* Rial→Toman (TGJu quotes are Rial). 'world' keys are already USD; no divide.
+   'crypto' rial prices divide by 10 like everything else. */
+function baseToman(it, ent){
+  if (!ent) return null;
+  const p = toNum(ent.p);
+  if (!isFinite(p)) return null;
+  if (it.type === "world") return p;      // USD/ounce — kept in USD
+  return p / 10;                          // Rial → Toman
+}
+
+/* display name/sub of an item in current language */
+function nameOf(it){ return isEN() ? (it.en || it.fa) : it.fa; }
+function subOf(it){ return isEN() ? (it.subEn || it.sub) : it.sub; }
+
+/* unit words in current language */
+function unitWord(kind){ // 'toman' | 'rial' | 'usd'
+  if (kind === "usd") return isEN() ? " $" : " دلار";
+  if (isEN()) return kind === "toman" ? " T" : " R";
+  return kind === "toman" ? " تومان" : " ریال";
+}
+
+function moneyLabel(it, toman){
+  if (toman == null) return { txt:"—", unit:"" };
+  if (it.type === "world")
+    return { txt: fmt(toman), unit: unitWord("usd") };
+  if (S.unit === "rial")
+    return { txt: fmt(toman * 10), unit: unitWord("rial") };
+  return { txt: fmt(toman), unit: unitWord("toman") };
+}
+
+function chgBadge(d, dp){
+  const v = toNum(dp);
+  if (v == null || !isFinite(v)) return { cls:"flat", txt:"—" };
+  if (Math.abs(v) < 0.01) return { cls:"flat", txt: L("flat") || "ثابت" };
+  const up = v > 0;
+  return { cls: up ? "up" : "down", txt:(up ? "▲ " : "▼ ") + fmt(Math.abs(v)) + "%" };
+}
+
+function relTime(ts){
+  if (!ts) return "—";
+  const t = new Date(ts.replace(" ", "T") + "Z");
+  if (isNaN(t)) return "—";
+  const s = Math.max(0, Math.floor((Date.now() - t.getTime()) / 1000));
+  if (isEN()) {
+    if (s < 60) return s + L("ago_s");
+    if (s < 3600) return Math.floor(s/60) + L("ago_m");
+    if (s < 86400) return Math.floor(s/3600) + L("ago_h");
+    return Math.floor(s/86400) + L("ago_d");
+  }
+  if (s < 60) return s + " ثانیه پیش";
+  if (s < 3600) return Math.floor(s/60) + " دقیقه پیش";
+  if (s < 86400) return Math.floor(s/3600) + " ساعت پیش";
+  return Math.floor(s/86400) + " روز پیش";
+}
+
+function stampOf(ent){
+  return ent && ent.ts ? relTime(ent.ts) : "—";
+}
+
+/* ================= FETCH (mirror chain → relay chain) ================= */
+async function fetchJSON(url) {
+  // 1) CORS-enabled mirrors first — no relay needed, works from file:// and any origin
+  for (const m of TGJU_MIRRORS) {
+    try {
+      const r = await fetch(m, { signal: AbortSignal.timeout ? AbortSignal.timeout(9000) : undefined });
+      if (!r.ok) continue;
+      const j = await r.json();
+      if (j && j.current && Object.keys(j.current).length > 100) {
+        S.proxyName = "مستقیم"; return j;
+      }
+    } catch { /* next mirror */ }
+  }
+  // 2) relays as last resort
+  for (let i = 0; i < RELAYS.length; i++) {
+    try {
+      const r = await fetch(RELAYS[i](url), { signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
+      if (!r.ok) continue;
+      const j = await r.json();
+      if (j && j.current && Object.keys(j.current).length > 100) {
+        S.proxyName = ["corsfix", "cors-anywhere"][i] || "relay";
+        return j;
+      }
+    } catch { /* next relay */ }
+  }
+  return null;
+}
+
+/* ================= MAIN CYCLE ================= */
+async function refresh(){
+  const btn = $("refreshBtn");
+  if (btn) btn.disabled = true;
+  try {
+    const j = await fetchJSON("https://call.tgju.org/ajax.json");
+    if (j && j.current && Object.keys(j.current).length > 100) {
+      S.prev = S.raw;
+      S.raw = j.current;
+      S.lastOk = Date.now();
+      setNet(true);
+      $("banner").classList.remove("show");
+      render();
+    } else if (S.lastOk) {          // got junk; keep old data
+      setNet(true, isEN() ? I18N.net_partial : "داده ناقص — نگه داشتیم داده قبلی");
+    } else {
+      fail(isEN()
+        ? "Cannot reach the data server. Refresh the page or try again later."
+        : "عدم دسترسی به سرور داده. صفحه را دوباره تازه‌سازی کنید یا بعداً تلاش کنید.");
+    }
+  } catch (e) {
+    const m = e && e.message ? e.message : "";
+    fail(isEN() ? "Data fetch error: " + m : "خطا در دریافت داده: " + m);
+  } finally {
+    if (btn) { btn.disabled = false; }
+    $("lastUp").textContent = new Intl.DateTimeFormat(isEN() ? "en-US" : "fa-IR", { timeStyle:"medium" }).format(new Date());
+  }
+}
+
+function fail(msg){
+  setNet(false);
+  const b = $("banner");
+  b.textContent = "⚠ " + msg;
+  b.classList.add("show");
+}
+
+function setNet(ok, txt){
+  const dot = $("netdot"), t = $("nettxt");
+  dot.className = "dot " + (ok ? "on" : "");
+  t.textContent = txt || (ok ? (L("net_ok") || "متصل") : (L("net_off") || "قطع"));
+}
+
+/* ================= LANGUAGE ================= */
+function setLang(lang){
+  S.lang = lang;
+  const html = document.documentElement;
+  html.lang = lang;
+  html.dir  = lang === "en" ? "ltr" : "rtl";
+  document.body.classList.toggle("en", lang === "en");
+  $("langBtn").textContent = lang === "en" ? "فا" : "EN";
+  try { localStorage.setItem("yatoman-lang", lang); } catch {}
+
+  /* swap every data-i18n static string */
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    if (el.dataset.orig == null) el.dataset.orig = el.textContent;
+    el.textContent = lang === "en" ? I18N[el.dataset.i18n] : el.dataset.orig;
+  });
+  document.querySelectorAll("[data-i18n-unit]").forEach(el => {
+    if (el.dataset.origUnit == null) el.dataset.origUnit = el.textContent;
+    el.textContent = lang === "en" ? unitWord(el.dataset.i18nUnit) : el.dataset.origUnit;
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    if (el.dataset.origPh == null) el.dataset.origPh = el.placeholder;
+    el.placeholder = lang === "en" ? I18N[el.dataset.i18nPh] : el.dataset.origPh;
+  });
+  document.querySelectorAll("[data-i18n-opt]").forEach(el => {
+    if (el.dataset.origOpt == null) el.dataset.origOpt = el.textContent;
+    el.textContent = lang === "en" ? I18N[el.dataset.i18nOpt] : el.dataset.origOpt;
+  });
+
+  /* re-render all dynamic content in new language + digits */
+  render();
+  convert();
+  /* re-localize the status timestamp + network label */
+  if (S.lastOk) $("lastUp").textContent =
+    new Intl.DateTimeFormat(lang === "en" ? "en-US" : "fa-IR", { timeStyle:"medium" }).format(new Date(S.lastOk));
+  setNet(true, null);
+}
+
+/* ================= RENDER ================= */
+function ent(key){ return S.raw[key]; }
+
+function render(){
+  /* ---- hero ---- */
+  const g18 = baseToman(ITEMS_BY_KEY.geram18, ent("geram18"));
+  const emam = baseToman(ITEMS_BY_KEY.sekee, ent("sekee"));  // sekee = سکه امامی
+  const ag = ent("silver_925") ? baseToman(ITEMS_BY_KEY.silver_925, ent("silver_925")) : null;
+  const usd = baseToman(ITEMS_BY_KEY.price_dollar_rl, ent("price_dollar_rl"));
+
+  // g18
+  $("hGold").innerHTML = g18 == null ? "—" : `${fmt(g18)}<span class="unit">${unitWord("toman")}</span>`;
+  setChg("hGoldChg", ent("geram18"));
+  $("hGoldUsd").textContent = (g18 != null && usd) ? (L("hero_usd_eq") || "معادل دلاری: ") + `${fmt(g18/usd)} $` : "—";
+
+  // seke emami (sekee = Emami per tgju profile)
+  $("hCoin").innerHTML = emam == null ? "—" : `${fmt(emam)}<span class="unit">${unitWord("toman")}</span>`;
+  setChg("hCoinChg", ent("sekee"));
+  $("hCoinUsd").textContent = (emam != null && usd) ? (L("hero_usd_eq_coin") || "معادل: ") + `${fmt(emam/usd)} $` : "—";
+
+  // silver g925
+  $("hSilver").innerHTML = ag == null ? "—" : `${fmt(ag)}<span class="unit">${unitWord("toman")}</span>`;
+  setChg("hSilverChg", ent("silver_925"));
+  $("hSilverUsd").textContent = ent("silver") ? (L("hero_silver_oz") || "اونس جهانی: ") + `${fmt(toNum(ent("silver").p))} $` : "—";
+
+  // tether hero (crypto-tether-irr; sekee-like Rial → Toman)
+  const tet = baseToman(ITEMS_BY_KEY["crypto-tether-irr"], ent("crypto-tether-irr"));
+  $("hUsd").innerHTML = tet == null ? "—" : `${fmt(tet)}<span class="unit">${unitWord("toman")}</span>`;
+  setChg("hUsdChg", ent("crypto-tether-irr"));
+  $("hUsdIr").textContent = usd != null ? (L("hero_usd_market") || "دلار بازار: ") + `${fmt(usd)}${unitWord("toman")}` : "—";
+
+  /* ---- cards by section ---- */
+  fillCards("coinCards",   it => it.type === "coin");
+  fillCards("goldCards",  it => it.type === "gold");
+  fillCards("silverCards",it => it.type === "silver");
+  fillCards("cryptoCards", it => it.type === "crypto");
+
+  /* ---- table ---- */
+  const tb = $("tblBody");
+  tb.innerHTML = ITEMS.map(it => {
+    const e = ent(it.key);
+    const t = baseToman(it, e);
+    const m = moneyLabel(it, t);
+    const c = e ? chgBadge(e.d, e.dp) : { cls:"flat", txt:"—" };
+    const hl = v => { if (!e) return "—"; const n = toNum(v) / (it.type === "world" ? 1 : 10); return fmt(n); };
+    const hlUnit = it.type === "world" ? unitWord("usd") : (S.unit === "rial" ? unitWord("rial") : unitWord("toman"));
+    const sub = subOf(it);
+    return `<tr>
+      <td>${it.ic} ${nameOf(it)}${sub ? ` <span class="u">(${sub})</span>` : ""}</td>
+      <td class="num">${m.txt}<span class="u">${m.unit}</span></td>
+      <td><span class="chg ${c.cls}">${c.txt}</span></td>
+      <td class="num">${hl(e && e.l)}<span class="u">${hlUnit}</span></td>
+      <td class="num">${hl(e && e.h)}<span class="u">${hlUnit}</span></td>
+      <td class="num"><span class="u">${relTime(e && e.ts)}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+function setChg(id, e){
+  const el = $(id);
+  if (!e) { el.className = "chg flat"; el.textContent = "—"; return; }
+  const c = chgBadge(e.d, e.dp);
+  el.className = "chg " + c.cls;
+  el.textContent = c.txt;
+}
+
+function fillCards(holder, filter){
+  const wrap = $(holder);
+  const usdT = baseToman(ITEMS_BY_KEY.price_dollar_rl, ent("price_dollar_rl"));
+  wrap.innerHTML = ITEMS.filter(filter).map(it => {
+    const e = ent(it.key);
+    const t = baseToman(it, e);
+    const m = moneyLabel(it, t);
+    const c = e ? chgBadge(e.d, e.dp) : { cls:"flat", txt:"—" };
+    // crypto: prefer its own USD quote from the same TGJu feed
+    let usdEq = "";
+    if (it.type === "crypto" && USD_KEYS[it.key]) {
+      const ue = ent(USD_KEYS[it.key]);
+      const up = ue && toNum(ue.p);
+      if (isFinite(up) && up > 0) usdEq = `≈ ${fmt(up)} $`;
+    } else if (t != null && usdT && it.type !== "world") {
+      usdEq = `≈ ${fmt(t/usdT)} $`;
+    }
+    const flash = S.prev[it.key] && e && toNum(S.prev[it.key].p) !== toNum(e.p)
+      ? (toNum(e.p) > toNum(S.prev[it.key].p) ? "f-up" : "f-dn") : "";
+    const sub = subOf(it);
+    return `<div class="card ${flash}">
+      <div class="name"><span class="ic">${it.ic}</span> ${nameOf(it)}${sub ? ` <span class="u">· ${sub}</span>` : ""}</div>
+      <div class="price ${it.type==="gold"||it.type==="coin"?"gold":""}">${m.txt}<span class="unit">${m.unit}</span></div>
+      <div class="meta">
+        <span class="chg ${c.cls}">${c.txt}</span>
+        <span class="usd">${usdEq}</span>
+      </div>
+      <div class="stamp">${stampOf(e)}</div>
+    </div>`;
+  }).join("");
+}
+
+/* ================= CONVERTER ================= */
+function cvRate(key){
+  const e = ent(key);
+  if (!e) return null;
+  const it = ITEMS_BY_KEY[key];
+  if (!it) return null;
+  return baseToman(it, e);
+}
+
+function convert(){
+  const amt = toNum($("cvAmount").value);
+  const unit = $("cvUnit").value;
+  if (!isFinite(amt) || amt <= 0){ $("cvT").textContent = "—"; $("cvR").textContent = "—"; $("cvD").textContent = "—"; return; }
+  const usdT = cvRate("price_dollar_rl");            // USD in Toman
+  const ounceUsd = cvRate("tether_gold_xaut");      // ounce USD (XAUT)
+  const agOunce = ent("silver") ? toNum(ent("silver").p) : null; // silver ounce USD
+  let toman = null, usdEq = null;
+
+  switch (unit) {
+    case "g18":      toman = amt * cvRate("geram18"); break;
+    case "g24":      toman = amt * cvRate("geram24"); break;
+    case "mesghal":  toman = amt * cvRate("mesghal"); break;
+    case "emami":    toman = amt * cvRate("sekee"); break;   // sekee = امامی
+    case "azadi":    toman = amt * cvRate("sekeb"); break;   // sekeb = بهار آزادی
+    case "nim":      toman = amt * cvRate("nim"); break;
+    case "rob":     toman = amt * cvRate("rob"); break;
+    case "sg925":    toman = amt * cvRate("silver_925"); break;
+    case "sg999":    toman = amt * cvRate("silver_999"); break;
+    case "btc":     toman = amt * cvRate("crypto-bitcoin-irr"); break;
+    case "eth":     toman = amt * cvRate("crypto-ethereum-irr"); break;
+    case "usdt":    toman = amt * cvRate("crypto-tether-irr"); break;
+    case "sol":     toman = amt * cvRate("crypto-solana-irr"); break;
+    case "xrp":     toman = amt * cvRate("crypto-ripple-irr"); break;
+    case "doge":    toman = amt * cvRate("crypto-dogecoin-irr"); break;
+    case "ton":     toman = amt * cvRate("crypto-toncoin-irr"); break;
+    case "ounce":    if (ounceUsd && usdT) { toman = amt * ounceUsd * usdT; usdEq = amt * ounceUsd; } break;
+    case "gramsilver": if (agOunce && usdT) { toman = amt * (agOunce/31.1035) * usdT; usdEq = amt * agOunce/31.1035; } break;
+  }
+  if (toman == null){ $("cvT").textContent = "—"; $("cvR").textContent = "—"; $("cvD").textContent = "—"; return; }
+  if (usdEq == null && usdT) usdEq = toman / usdT;
+  $("cvT").textContent = fmt(toman) + (isEN() ? " Toman" : " تومان");
+  $("cvR").textContent = fmt(toman * 10) + (isEN() ? " Rial" : " ریال");
+  $("cvD").textContent = usdEq != null ? fmt(usdEq) + " $" : "—";
+}
+
+/* ================= WIRING ================= */
+$("uT").addEventListener("click", () => { S.unit = "toman"; $("uT").classList.add("on"); $("uR").classList.remove("on"); render(); convert(); });
+$("uR").addEventListener("click", () => { S.unit = "rial"; $("uR").classList.add("on"); $("uT").classList.remove("on"); render(); convert(); });
+$("langBtn").addEventListener("click", () => setLang(S.lang === "en" ? "fa" : "en"));
+$("refreshBtn").addEventListener("click", refresh);
+$("cvBtn").addEventListener("click", convert);
+$("cvAmount").addEventListener("input", convert);
+$("cvUnit").addEventListener("change", convert);
+$("cvQuick").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-v]");
+  if (!b) return;
+  $("cvAmount").value = b.dataset.v;
+  convert();
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+
+/* restore saved language (default fa) */
+let savedLang = "fa";
+try { savedLang = localStorage.getItem("yatoman-lang") || "fa"; } catch {}
+if (savedLang === "en") setLang("en");
+
+refresh();
+setInterval(refresh, REFRESH_MS);
+</script>
+
+</body>
+</html>
